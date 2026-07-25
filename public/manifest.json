@@ -1,0 +1,34 @@
+{
+  "short_name": "AI Kids Studio",
+  "name": "AI Kids Content Studio - Story & Video Creator",
+  "description": "Production-ready AI Story Generator & Video Studio for Kids Content Creators.",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0d111a",
+  "background_color": "#0d111a",
+  "categories": ["education", "entertainment", "productivity"],
+  "shortcuts": [
+    {
+      "name": "New Story",
+      "short_name": "Create",
+      "description": "Generate a new AI story",
+      "url": "/?view=studio"
+    },
+    {
+      "name": "My Projects",
+      "short_name": "Projects",
+      "description": "View saved story projects",
+      "url": "/?view=projects"
+    }
+  ]
+}
+

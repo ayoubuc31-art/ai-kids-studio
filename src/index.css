@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    --font-arabic: 'Readex Pro', sans-serif;
+    
+    /* Material 3 Light Tokens */
+    --m3-surface: #f8fafc;
+    --m3-surface-container: #ffffff;
+    --m3-surface-variant: #f1f5f9;
+    --m3-on-surface: #0f172a;
+    --m3-on-surface-variant: #475569;
+    --m3-primary: #7c3aed;
+    --m3-on-primary: #ffffff;
+    --m3-outline: #cbd5e1;
+  }
+
+  .dark {
+    /* Material 3 Dark Tokens */
+    --m3-surface: #0b0f19;
+    --m3-surface-container: #131b2e;
+    --m3-surface-variant: #1e293b;
+    --m3-on-surface: #f8fafc;
+    --m3-on-surface-variant: #94a3b8;
+    --m3-primary: #a855f7;
+    --m3-on-primary: #ffffff;
+    --m3-outline: #334155;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--m3-surface);
+    color: var(--m3-on-surface);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    overflow-x: hidden;
+  }
+
+  /* Arabic Typography Support */
+  [lang="ar"] body, [dir="rtl"] {
+    font-family: var(--font-arabic), var(--font-sans);
+  }
+}
+
+/* Material 3 Card Elevation & Shimmer Effects */
+.m3-card {
+  background-color: var(--m3-surface-container);
+  border: 1px solid var(--m3-outline);
+  border-radius: 1.25rem;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.m3-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px rgba(124, 58, 237, 0.15);
+}
+
+/* Shimmer Loading Skeleton */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.08) 37%,
+    rgba(255, 255, 255, 0.03) 63%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.light .shimmer-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.04) 25%,
+    rgba(0, 0, 0, 0.08) 37%,
+    rgba(0, 0, 0, 0.04) 63%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Custom Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.7);
+}
+
+/* Mobile Touch Active Scale Feedback */
+.active-press {
+  transition: transform 0.15s ease;
+}
+.active-press:active {
+  transform: scale(0.96);
+}
+
+/* Pulse animation for active voice/recording */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(168, 85, 247, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0);
+  }
+}
+
+.pulse-active {
+  animation: pulse-ring 2s infinite;
+}
+

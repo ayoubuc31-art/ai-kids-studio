@@ -1,0 +1,6 @@
+{
+  "name": "AI Kids Content Studio",
+  "description": "Create engaging multi-scene kids stories with Leonardo AI image prompts, voiceovers, full YouTube Studio dashboard, direct MP4 video uploads via YouTube Data API v3, and SEO metadata in English and Arabic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
